@@ -1,0 +1,96 @@
+@prefix bioschemas: <https://bioschemas.org/> .
+@prefix sc: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://identifiers.org/biosample/SAMEA116114076> a sc:DataRecord ;
+    sc:dateCreated "2024-10-02T13:11:49.466Z" ;
+    sc:dateModified "2025-02-18T16:21:46.615Z" ;
+    sc:dateReleased "2024-10-02T14:37:59.778Z" ;
+    sc:dateSubmitted "2024-10-02T13:11:49.466Z" ;
+    sc:identifier "biosample:SAMEA116114076" ;
+    sc:isPartOf <https://www.ebi.ac.uk/biosamples/samples> ;
+    sc:mainEntity <https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076> .
+
+<https://www.ebi.ac.uk/biosamples/samples> a sc:Dataset .
+
+<https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076> a <OBI:0000747>,
+        sc:Sample ;
+    sc:additionalProperty [ a sc:PropertyValue ;
+            sc:name "collector ORCID ID" ;
+            sc:value "0000-0001-6710-0581" ],
+        [ a sc:PropertyValue ;
+            sc:name "title" ;
+            sc:value "2e566aa8-223c-4884-ae41-f5a228490495-erga" ],
+        [ a sc:PropertyValue ;
+            sc:name "sample coordinator ORCID ID" ;
+            sc:value "0000-0003-3848-711X|0000-0001-6710-0581" ],
+        [ a sc:PropertyValue ;
+            sc:name "identifier_affiliation" ;
+            sc:value "CROATIAN BIOSPELEOLOGICAL SOCIETY" ],
+        [ a sc:PropertyValue ;
+            sc:name "GAL" ;
+            sc:value "University of Florence" ],
+        [ a sc:PropertyValue ;
+            sc:name "proxy biomaterial" ;
+            sc:value "MNCN-ADN-202927" ],
+        [ a sc:PropertyValue ;
+            sc:name "scientific_name" ;
+            sc:value "Parapropus sericeus" ],
+        [ a sc:PropertyValue ;
+            sc:name "broker name" ;
+            sc:value "COPO" ],
+        [ a sc:PropertyValue ;
+            sc:name "ENA-CHECKLIST" ;
+            sc:value "ERC000053" ],
+        [ a sc:PropertyValue ;
+            sc:name "sample coordinator affiliation" ;
+            sc:value "CROATIAN BIOSPELEOLOGICAL SOCIETY, ZAGREB|RUDER BOSKOVIC INSTITUTE, ZAGREB" ],
+        [ a sc:PropertyValue ;
+            sc:name "INSDC center name" ;
+            sc:value "EarlhamInstitute" ],
+        [ a sc:PropertyValue ;
+            sc:name "voucher institution url" ;
+            sc:value "https://ror.org/03s6n4r12" ],
+        [ a sc:PropertyValue ;
+            sc:name "SRA accession" ;
+            sc:value "ERS21112785" ],
+        [ a sc:PropertyValue ;
+            sc:name "Submitter Id" ;
+            sc:value "66d9f2570cfe2f5608719173" ],
+        [ a sc:PropertyValue ;
+            sc:name "identified_by" ;
+            sc:value "BRANKO JALŽIĆ" ],
+        [ a sc:PropertyValue ;
+            sc:name "proxy voucher" ;
+            sc:value "CBSS:COLE:17" ],
+        [ a sc:PropertyValue ;
+            sc:name "organism" ;
+            sc:value "Parapropus sericeus" ] ;
+    sc:identifier "biosample:SAMEA116114076" ;
+    sc:name "66d9f2570cfe2f5608719173" ;
+    sc:sameAs "http://identifiers.org/biosample/SAMEA116114076" ;
+    sc:subjectOf "https://www.ebi.ac.uk/ena/browser/view/SAMEA116114076" ;
+    sc:url "https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076" ;
+    bioschemas:alternateIdentifier "ERGA BJ 711X 00062",
+        "NOT APPLICABLE",
+        "NOT COLLECTED",
+        "NOT PROVIDED",
+        "icParSeri5" ;
+    bioschemas:anatomicalStructure "ABDOMEN" ;
+    bioschemas:collectionMethod "CAUGHT WITH TWEZZERS AND PLACED INTO THE HUMID CONTAINER" ;
+    bioschemas:collector "MARTINA PAVLEK",
+        "RUDER BOSKOVIC INSTITUTE" ;
+    bioschemas:dateCollected "2024-06-04" ;
+    bioschemas:developmentalStage "adult" ;
+    bioschemas:environmentalSystem "TERRESTRIAL CAVE" ;
+    bioschemas:isRelatedTo "SAMEA116113492" ;
+    bioschemas:locationOfOrigin [ a sc:Place ;
+            sc:geo [ a sc:GeoCoordinates ;
+                    sc:latitude 44.87632 ;
+                    sc:longitude 15.57215 ] ;
+            sc:name "PLITVICKA JEZERA | MEDEDA SPILJA CAVE" ],
+        "Croatia" ;
+    bioschemas:project "ERGA" ;
+    bioschemas:sex "NOT COLLECTED" ;
+    bioschemas:submitter "BRANKO JALŽIĆ|MARTINA PAVLEK" .
+

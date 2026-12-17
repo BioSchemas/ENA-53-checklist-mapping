@@ -1,0 +1,205 @@
+@prefix sc: <http://schema.org/> .
+
+    <http://identifiers.org/biosample/SAMEA116114076> a sc:DataRecord ;
+        sc:dateCreated "2024-10-02T13:11:49.466Z" ;
+        sc:dateModified "2025-02-18T16:21:46.615Z" ;
+        sc:dateReleased "2024-10-02T14:37:59.778Z" ;
+        sc:dateSubmitted "2024-10-02T13:11:49.466Z" ;
+        sc:identifier "biosample:SAMEA116114076" ;
+        sc:isPartOf <https://www.ebi.ac.uk/biosamples/samples> ;
+        sc:mainEntity <https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076> .
+
+    <https://www.ebi.ac.uk/biosamples/samples> a sc:Dataset .
+
+    <https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076> a <OBI:0000747>,
+            sc:Sample ;
+        sc:additionalProperty _:N02050f13cc3f4e95a2107c500a4f6aca,
+            _:N11c1222e9b8b4e449ada282f11973cfc,
+            _:N12113360faa94f7baade4c3bd80dafdc,
+            _:N263bf65414a0491f901e1d49e7ef4b5f,
+            _:N2ce2eaf8ee7a44cebfb20e51f9796eb9,
+            _:N377505a16aee402291019aa556a30eab,
+            _:N606d82cce07a41338d60656d018744ca,
+            _:N643ac68eb6674be59e9841aa428ecc89,
+            _:N6d9be91d76ac42ba96038ff38a94ea40,
+            _:N70d7d40a5ad8404dbb5538ae3baf6f19,
+            _:N718f53c6d7234f2b88bb75333c1679a4,
+            _:N76baef2b781e4fffa74bae0cf2c8350f,
+            _:N78787a79a3de4854b2dc3b73dbf0b369,
+            _:N84ecc84d4eb540feb07f159efa02008e,
+            _:N8d41b7f4eb8648749286519a22a8c5ec,
+            _:N9ebbd43de8774b729ce3e4adfabf5199,
+            _:Na61f918a6b694a2f9cdc099665ac1f00,
+            _:Naa492a54b3a74d63b8afae6e9a1d7da2,
+            _:Nb33e0b12466e460987222d8452642cd5,
+            _:Nc29e36d942ca4d4da69fc2c0406c7647,
+            _:Nc2f5db51c01c4902b2e007ce720077bb,
+            _:Nc4f49719d7a4421eba01bce7ced92934,
+            _:Nc801f063daa3419c99482043ccaadd9e,
+            _:Ncaf26965b8e7419eab6d42e63d9d2ed3,
+            _:Ncbd2d73efdaa4c51938e4a6bef488b66,
+            _:Ncccdca43717045a4aff855db1a290ec4,
+            _:Nd7418cad24a8475aa2e5be032140c934,
+            _:Nd854582b53d649d89d12469d2c185d7b,
+            _:Ne07119865ebe478f9e40182000336bb6,
+            _:Ne098b0dc38f4454c8686adf0b47c80ca,
+            _:Ne4376f1003354be8aef0dbbc91704b2f,
+            _:Ne916a5b0b3114d1780c097da65477a1f,
+            _:Neb94b4665e7e4d40b24933eae7c157b3,
+            _:Nee53ab928b4a4f5285b99c5968994247,
+            _:Neefd29486b2f40829b367191b476923f,
+            _:Nf870f8d52df845e7b79c4ef56a9f74ed,
+            _:Nf8b821b5ab73424c8bf1418382c4188a ;
+        sc:identifier "biosample:SAMEA116114076" ;
+        sc:name "66d9f2570cfe2f5608719173" ;
+        sc:sameAs "http://identifiers.org/biosample/SAMEA116114076" ;
+        sc:subjectOf "https://www.ebi.ac.uk/ena/browser/view/SAMEA116114076" ;
+        sc:url "https://www.ebi.ac.uk/biosamples/samples/SAMEA116114076" .
+
+    _:N02050f13cc3f4e95a2107c500a4f6aca a sc:PropertyValue ;
+        sc:name "tolid" ;
+        sc:value "icParSeri5" .
+
+    _:N11c1222e9b8b4e449ada282f11973cfc a sc:PropertyValue ;
+        sc:name "geographic location (country and/or sea)" ;
+        sc:value "Croatia" .
+
+    _:N12113360faa94f7baade4c3bd80dafdc a sc:PropertyValue ;
+        sc:name "SRA accession" ;
+        sc:value "ERS21112785" .
+
+    _:N263bf65414a0491f901e1d49e7ef4b5f a sc:PropertyValue ;
+        sc:name "proxy voucher" ;
+        sc:value "CBSS:COLE:17" .
+
+    _:N2ce2eaf8ee7a44cebfb20e51f9796eb9 a sc:PropertyValue ;
+        sc:name "organism" ;
+        sc:value "Parapropus sericeus" .
+
+    _:N377505a16aee402291019aa556a30eab a sc:PropertyValue ;
+        sc:name "geographic location (longitude)" ;
+        sc:value "15.57215" .
+
+    _:N606d82cce07a41338d60656d018744ca a sc:PropertyValue ;
+        sc:name "organism part" ;
+        sc:value "ABDOMEN" .
+
+    _:N643ac68eb6674be59e9841aa428ecc89 a sc:PropertyValue ;
+        sc:name "lifestage" ;
+        sc:value "adult" .
+
+    _:N6d9be91d76ac42ba96038ff38a94ea40 a sc:PropertyValue ;
+        sc:name "collecting institution" ;
+        sc:value "RUDER BOSKOVIC INSTITUTE" .
+
+    _:N70d7d40a5ad8404dbb5538ae3baf6f19 a sc:PropertyValue ;
+        sc:name "sample coordinator" ;
+        sc:value "BRANKO JALŽIĆ|MARTINA PAVLEK" .
+
+    _:N718f53c6d7234f2b88bb75333c1679a4 a sc:PropertyValue ;
+        sc:name "collector ORCID ID" ;
+        sc:value "0000-0001-6710-0581" .
+
+    _:N76baef2b781e4fffa74bae0cf2c8350f a sc:PropertyValue ;
+        sc:name "habitat" ;
+        sc:value "TERRESTRIAL CAVE" .
+
+    _:N78787a79a3de4854b2dc3b73dbf0b369 a sc:PropertyValue ;
+        sc:name "title" ;
+        sc:value "2e566aa8-223c-4884-ae41-f5a228490495-erga" .
+
+    _:N84ecc84d4eb540feb07f159efa02008e a sc:PropertyValue ;
+        sc:name "sample coordinator ORCID ID" ;
+        sc:value "0000-0003-3848-711X|0000-0001-6710-0581" .
+
+    _:N8d41b7f4eb8648749286519a22a8c5ec a sc:PropertyValue ;
+        sc:name "sex" ;
+        sc:value "NOT COLLECTED" .
+
+    _:N9ebbd43de8774b729ce3e4adfabf5199 a sc:PropertyValue ;
+        sc:name "identifier_affiliation" ;
+        sc:value "CROATIAN BIOSPELEOLOGICAL SOCIETY" .
+
+    _:Na61f918a6b694a2f9cdc099665ac1f00 a sc:PropertyValue ;
+        sc:name "GAL" ;
+        sc:value "University of Florence" .
+
+    _:Naa492a54b3a74d63b8afae6e9a1d7da2 a sc:PropertyValue ;
+        sc:name "geographic location (region and locality)" ;
+        sc:value "PLITVICKA JEZERA | MEDEDA SPILJA CAVE" .
+
+    _:Nb33e0b12466e460987222d8452642cd5 a sc:PropertyValue ;
+        sc:name "proxy biomaterial" ;
+        sc:value "MNCN-ADN-202927" .
+
+    _:Nc29e36d942ca4d4da69fc2c0406c7647 a sc:PropertyValue ;
+        sc:name "specimen_voucher" ;
+        sc:value "NOT COLLECTED" .
+
+    _:Nc2f5db51c01c4902b2e007ce720077bb a sc:PropertyValue ;
+        sc:name "scientific_name" ;
+        sc:value "Parapropus sericeus" .
+
+    _:Nc4f49719d7a4421eba01bce7ced92934 a sc:PropertyValue ;
+        sc:name "broker name" ;
+        sc:value "COPO" .
+
+    _:Nc801f063daa3419c99482043ccaadd9e a sc:PropertyValue ;
+        sc:name "ENA-CHECKLIST" ;
+        sc:value "ERC000053" .
+
+    _:Ncaf26965b8e7419eab6d42e63d9d2ed3 a sc:PropertyValue ;
+        sc:name "geographic location (latitude)" ;
+        sc:value "44.87632" .
+
+    _:Ncbd2d73efdaa4c51938e4a6bef488b66 a sc:PropertyValue ;
+        sc:name "sample coordinator affiliation" ;
+        sc:value "CROATIAN BIOSPELEOLOGICAL SOCIETY, ZAGREB|RUDER BOSKOVIC INSTITUTE, ZAGREB" .
+
+    _:Ncccdca43717045a4aff855db1a290ec4 a sc:PropertyValue ;
+        sc:name "specimen_id" ;
+        sc:value "ERGA BJ 711X 00062" .
+
+    _:Nd7418cad24a8475aa2e5be032140c934 a sc:PropertyValue ;
+        sc:name "INSDC center name" ;
+        sc:value "EarlhamInstitute" .
+
+    _:Nd854582b53d649d89d12469d2c185d7b a sc:PropertyValue ;
+        sc:name "collected_by" ;
+        sc:value "MARTINA PAVLEK" .
+
+    _:Ne07119865ebe478f9e40182000336bb6 a sc:PropertyValue ;
+        sc:name "voucher institution url" ;
+        sc:value "https://ror.org/03s6n4r12" .
+
+    _:Ne098b0dc38f4454c8686adf0b47c80ca a sc:PropertyValue ;
+        sc:name "Submitter Id" ;
+        sc:value "66d9f2570cfe2f5608719173" .
+
+    _:Ne4376f1003354be8aef0dbbc91704b2f a sc:PropertyValue ;
+        sc:name "sample collection method" ;
+        sc:value "CAUGHT WITH TWEZZERS AND PLACED INTO THE HUMID CONTAINER" .
+
+    _:Ne916a5b0b3114d1780c097da65477a1f a sc:PropertyValue ;
+        sc:name "sample derived from" ;
+        sc:value "SAMEA116113492" .
+
+    _:Neb94b4665e7e4d40b24933eae7c157b3 a sc:PropertyValue ;
+        sc:name "bio_material" ;
+        sc:value "NOT APPLICABLE" .
+
+    _:Nee53ab928b4a4f5285b99c5968994247 a sc:PropertyValue ;
+        sc:name "identified_by" ;
+        sc:value "BRANKO JALŽIĆ" .
+
+    _:Neefd29486b2f40829b367191b476923f a sc:PropertyValue ;
+        sc:name "collection date" ;
+        sc:value "2024-06-04" .
+
+    _:Nf870f8d52df845e7b79c4ef56a9f74ed a sc:PropertyValue ;
+        sc:name "project name" ;
+        sc:value "ERGA" .
+
+    _:Nf8b821b5ab73424c8bf1418382c4188a a sc:PropertyValue ;
+        sc:name "GAL_sample_id" ;
+        sc:value "NOT PROVIDED" .

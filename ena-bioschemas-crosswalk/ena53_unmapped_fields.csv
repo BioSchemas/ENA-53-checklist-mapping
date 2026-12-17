@@ -1,0 +1,15 @@
+# ENA checklist ERC000053 fields with no Bioschemas BioSample 0.2-DRAFT mapping.
+# Non-SSSOM documentation file (no predicate_id column). See ena53_to_schemaorg_candidates_sssom.csv for proposed schema.org candidates.
+subject_id,subject_label,note
+ENA_53:Latitude_End,Latitude End,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:Longitude_End,Longitude End,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:sample_symbiont_of,sample symbiont of,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:symbiont,symbiont,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:sample_coordinator_affiliation,sample coordinator affiliation,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:barcoding_center,barcoding center,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:identified_by,identified_by,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:identifier_affiliation,identifier_affiliation,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:GAL,GAL,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:proxy_voucher,proxy voucher,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:proxy_biomaterial,proxy biomaterial,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.
+ENA_53:bio_material,bio_material,No Bioschemas BioSample mapping; schema.org candidate in ena53_to_schemaorg_candidates_sssom.csv.

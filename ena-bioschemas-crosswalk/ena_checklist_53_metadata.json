@@ -1,0 +1,56 @@
+{
+  "source": "European Nucleotide Archive (ENA)",
+  "checklist": "ERC000053",
+  "checklistName": "ENA binned metagenome",
+  "description": "Minimum information required for a binned metagenome",
+  "elements": {
+    "mandatory": [
+      "organism part",
+      "lifestage",
+      "project name",
+      "collected_by",
+      "collection date",
+      "geographic location (region and locality)",
+      "habitat",
+      "sex",
+      "geographic location (country and/or sea)",
+      "collecting institution"
+    ],
+    "recommended": [
+      "geographic location (latitude)",
+      "geographic location (longitude)",
+      "specimen_voucher"
+    ],
+    "optional": [
+      "Latitude Start",
+      "Longitude Start",
+      "Latitude End",
+      "Longitude End",
+      "relationship",
+      "sample symbiont of",
+      "symbiont",
+      "sample collection method",
+      "sample coordinator affiliation",
+      "sample same as",
+      "sample derived from",
+      "barcoding center",
+      "tolid",
+      "identified_by",
+      "elevation",
+      "identifier_affiliation",
+      "original collection date",
+      "original geographic location",
+      "original geographic location (latitude)",
+      "original geographic location (longitude)",
+      "sample coordinator",
+      "GAL",
+      "specimen_id",
+      "GAL_sample_id",
+      "proxy voucher",
+      "proxy biomaterial",
+      "bio_material",
+      "culture_or_strain_id",
+      "depth"
+    ]
+  }
+}

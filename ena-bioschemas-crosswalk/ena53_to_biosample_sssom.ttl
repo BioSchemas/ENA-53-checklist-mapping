@@ -1,0 +1,322 @@
+@prefix ENA_53: <https://www.ebi.ac.uk/ena/browser/view/ERC000053#> .
+@prefix bioschemas: <https://bioschemas.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://purl.org/pav/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sssom: <https://w3id.org/sssom/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://bioschemas.org/mappings/ena53-biosample-0.2-DRAFT.sssom.csv> a sssom:MappingSet ;
+    dcterms:created "2026-05-21"^^xsd:date ;
+    dcterms:description "Mappings between ENA checklist ERC000053 metadata fields and Bioschemas BioSample 0.2-DRAFT properties. Only mappings with a clear semantic justification are included." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sssom:mapping_tool "claude-sonnet-4-6" ;
+    sssom:mappings [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Project name is semantically close to study title; both identify the broader research context of the sample." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:project_name ;
+            owl:annotatedTarget bioschemas:studyTitle ;
+            sssom:confidence 6.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "studyTitle" ;
+            sssom:subject_label "project name" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The Genome Acquisition Lab sample ID is a local alternate identifier for the sample." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:GAL_sample_id ;
+            owl:annotatedTarget bioschemas:alternateIdentifier ;
+            sssom:confidence 6e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "alternateIdentifier" ;
+            sssom:subject_label "GAL_sample_id" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "A culture or strain identifier is a domain-specific alternate identifier for the biological source material." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:culture_or_strain_id ;
+            owl:annotatedTarget bioschemas:alternateIdentifier ;
+            sssom:confidence 6.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "alternateIdentifier" ;
+            sssom:subject_label "culture_or_strain_id" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The Tree of Life ID (ToLID) is a stable alternate identifier assigned to a biological specimen." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:tolid ;
+            owl:annotatedTarget bioschemas:alternateIdentifier ;
+            sssom:confidence 7e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "alternateIdentifier" ;
+            sssom:subject_label "tolid" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Same concept: links to another resource that unambiguously identifies the same sample." ;
+            owl:annotatedProperty skos:exactMatch ;
+            owl:annotatedSource ENA_53:sample_same_as ;
+            owl:annotatedTarget schema:sameAs ;
+            sssom:confidence 9e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "sameAs" ;
+            sssom:subject_label "sample same as" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "A specimen voucher is a physical reference sample with an institutional identifier; mapped as an alternate identifier, though the voucher concept also implies physical archiving." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:specimen_voucher ;
+            owl:annotatedTarget bioschemas:alternateIdentifier ;
+            sssom:confidence 5.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "alternateIdentifier" ;
+            sssom:subject_label "specimen_voucher" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Depth (e.g. water column depth) is a geographic attribute of the collection site; not directly represented in Bioschemas BioSample." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:depth ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "depth" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Direct semantic equivalence: the date the sample was collected." ;
+            owl:annotatedProperty skos:exactMatch ;
+            owl:annotatedSource ENA_53:collection_date ;
+            owl:annotatedTarget bioschemas:dateCollected ;
+            sssom:confidence 9.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "dateCollected" ;
+            sssom:subject_label "collection date" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Country or sea name is a coarse-grained geographic location of origin; expected type schema:Place covers this." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:geographic_location_country_and_or_sea ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 7.8e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "geographic location (country and/or sea)" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Generic relationship between samples maps to isRelatedTo; note that ENA relationship is more structured (e.g. derived from, same as)." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:relationship ;
+            owl:annotatedTarget schema:isRelatedTo ;
+            sssom:confidence 6.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "isRelatedTo" ;
+            sssom:subject_label "relationship" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "A specimen identifier is an alternate identifier for the sample instance." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:specimen_id ;
+            owl:annotatedTarget bioschemas:alternateIdentifier ;
+            sssom:confidence 7.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "alternateIdentifier" ;
+            sssom:subject_label "specimen_id" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The original geographic location corresponds to locationOfOrigin but implies the value may have been subsequently revised." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:original_geographic_location ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 5.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "original geographic location" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Original longitude before possible revision; partially covered by locationOfOrigin via GeoCoordinates." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:original_geographic_location_longitude ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4.2e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "original geographic location (longitude)" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Start longitude of a transect or range; same rationale as Latitude Start." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:Longitude_Start ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "Longitude Start" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Lifestage (e.g. juvenile, adult) corresponds closely to developmental stage; slight label divergence." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:lifestage ;
+            owl:annotatedTarget bioschemas:developmentalStage ;
+            sssom:confidence 8.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "developmentalStage" ;
+            sssom:subject_label "lifestage" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Region and locality are finer-grained aspects of the location of origin; schema:Place or schema:Text expected type covers this." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:geographic_location_region_and_locality ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 7.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "geographic location (region and locality)" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Direct semantic equivalence: the person or organisation that collected the sample." ;
+            owl:annotatedProperty skos:exactMatch ;
+            owl:annotatedSource ENA_53:collected_by ;
+            owl:annotatedTarget bioschemas:collector ;
+            sssom:confidence 9.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "collector" ;
+            sssom:subject_label "collected_by" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The collecting institution is an Organisation that acts as collector; bioschemas:collector accepts schema:Organization as expected type." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:collecting_institution ;
+            owl:annotatedTarget bioschemas:collector ;
+            sssom:confidence 6.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "collector" ;
+            sssom:subject_label "collecting institution" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Habitat and environmental system both describe the ecosystem context of sample collection; Bioschemas recommends ENVO for both." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:habitat ;
+            owl:annotatedTarget bioschemas:environmentalSystem ;
+            sssom:confidence 8e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "environmentalSystem" ;
+            sssom:subject_label "habitat" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The original collection date refers to an earlier or amended collection date; dateCollected is the best available match but does not distinguish original vs revised dates." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:original_collection_date ;
+            owl:annotatedTarget bioschemas:dateCollected ;
+            sssom:confidence 5.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "dateCollected" ;
+            sssom:subject_label "original collection date" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Near-identical labels and semantics: describes conditions and methods of sample acquisition." ;
+            owl:annotatedProperty skos:exactMatch ;
+            owl:annotatedSource ENA_53:sample_collection_method ;
+            owl:annotatedTarget bioschemas:collectionMethod ;
+            sssom:confidence 9.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "collectionMethod" ;
+            sssom:subject_label "sample collection method" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Original latitude before possible revision; partially covered by locationOfOrigin via GeoCoordinates." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:original_geographic_location_latitude ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4.2e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "original geographic location (latitude)" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "The sample coordinator is a point of contact for the sample; maps to schema:contactPoint (Person or Organization)." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:sample_coordinator ;
+            owl:annotatedTarget schema:contactPoint ;
+            sssom:confidence 7e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "contactPoint" ;
+            sssom:subject_label "sample coordinator" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Start latitude of a transect or range; subsumed by locationOfOrigin via schema:GeoCoordinates but Bioschemas has no dedicated property for spatial extents." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:Latitude_Start ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "Latitude Start" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Identical label and concept: biological sex of the source organism." ;
+            owl:annotatedProperty skos:exactMatch ;
+            owl:annotatedSource ENA_53:sex ;
+            owl:annotatedTarget bioschemas:sex ;
+            sssom:confidence 9.9e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "sex" ;
+            sssom:subject_label "sex" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Latitude is one component of the geographic origin; locationOfOrigin accepts schema:GeoCoordinates which carries latitude." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:geographic_location_latitude ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 6e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "geographic location (latitude)" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Derivation implies a provenance/part-of relationship; isPartOf is the closest Bioschemas match, though it does not fully capture the derivation semantics." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:sample_derived_from ;
+            owl:annotatedTarget schema:isPartOf ;
+            sssom:confidence 6.2e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "isPartOf" ;
+            sssom:subject_label "sample derived from" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Elevation is an attribute of geographic location; no dedicated property exists in Bioschemas BioSample for vertical position above sea level." ;
+            owl:annotatedProperty skos:broadMatch ;
+            owl:annotatedSource ENA_53:elevation ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 4e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "elevation" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Organism part (e.g. liver, leaf) maps to anatomical structure; anatomicalSystem could also apply but is coarser." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:organism_part ;
+            owl:annotatedTarget bioschemas:anatomicalStructure ;
+            sssom:confidence 7.5e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "anatomicalStructure" ;
+            sssom:subject_label "organism part" ],
+        [ a owl:Axiom ;
+            ns1:authoredBy orcid:0000-0002-3597-8557 ;
+            rdfs:comment "Longitude is one component of the geographic origin; locationOfOrigin accepts schema:GeoCoordinates which carries longitude." ;
+            owl:annotatedProperty skos:closeMatch ;
+            owl:annotatedSource ENA_53:geographic_location_longitude ;
+            owl:annotatedTarget bioschemas:locationOfOrigin ;
+            sssom:confidence 6e-01 ;
+            sssom:mapping_justification semapv:LLMBasedMatching ;
+            sssom:object_label "locationOfOrigin" ;
+            sssom:subject_label "geographic location (longitude)" ] ;
+    sssom:object_source <https://bioschemas.org/types/BioSample/0.2-DRAFT> ;
+    sssom:subject_source <https://www.ebi.ac.uk/ena/browser/view/ERC000053> .
+
+

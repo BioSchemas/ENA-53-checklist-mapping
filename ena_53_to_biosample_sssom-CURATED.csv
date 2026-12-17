@@ -1,0 +1,47 @@
+# curie_map:
+#   ENA_53: https://www.ebi.ac.uk/ena/browser/view/ERC000053#
+#   bioschemas: https://bioschemas.org/
+#   schema: https://schema.org/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   semapv: https://w3id.org/semapv/vocab/
+#   orcid: https://orcid.org/
+# mapping_set_id: https://bioschemas.org/mappings/ena53-biosample-0.2-DRAFT.sssom.csv
+# mapping_set_description: Manually curated mappings between ENA checklist ERC000053 metadata fields and Bioschemas BioSample 0.2-DRAFT properties.
+# subject_source: https://www.ebi.ac.uk/ena/browser/view/ERC000053
+# object_source: https://bioschemas.org/types/BioSample/0.2-DRAFT
+# license: https://creativecommons.org/licenses/by/4.0/
+# mapping_date: 2026-12-17
+subject_id,subject_label,predicate_id,object_id,object_label,mapping_justification,author_id,confidence,comment
+ENA_53:organism_part,organism part,skos:closeMatch,bioschemas:anatomicalStructure,anatomicalStructure,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.85,Organ or tissue the sample was taken from (LLM 0.75; curated 0.85)
+ENA_53:lifestage,lifestage,skos:closeMatch,bioschemas:developmentalStage,developmentalStage,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.90,Life stage of the organism at sampling (LLM 0.85; curated 0.90)
+ENA_53:project_name,project name,skos:closeMatch,bioschemas:project,project,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,ENA gives a project name while BioSample expects a ResearchProject description (LLM 0.65; curated 0.70)
+ENA_53:collected_by,collected by,skos:closeMatch,bioschemas:collector,collector,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.90,Person who collected the sample (LLM 0.95; curated 0.90)
+ENA_53:collection_date,collection date,skos:exactMatch,bioschemas:dateCollected,dateCollected,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.95,Same meaning: date the sample was collected
+ENA_53:geographic_location_region_and_locality,geographic location (region and locality),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Region and locality are one part of the origin location (LLM 0.75; curated 0.70)
+ENA_53:habitat,habitat,skos:closeMatch,bioschemas:environmentalSystem,environmentalSystem,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.90,Habitat or ecosystem where the sample was collected (LLM 0.80; curated 0.90)
+ENA_53:sex,sex,skos:exactMatch,bioschemas:sex,sex,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.98,Biological sex of the individual sampled (LLM 0.99; curated 0.98)
+ENA_53:geographic_location_country_and_or_sea,geographic location (country and/or sea),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Country or sea is one part of the origin location (LLM 0.78; curated 0.70)
+ENA_53:collecting_institution,collecting institution,skos:broadMatch,bioschemas:collector,collector,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.75,Collector can be an Organization; the ENA field is limited to institutions (LLM 0.65; curated 0.75)
+ENA_53:geographic_location_latitude,geographic location (latitude),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Latitude is carried by GeoCoordinates within the origin location (LLM 0.60; curated 0.70)
+ENA_53:geographic_location_longitude,geographic location (longitude),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Longitude is carried by GeoCoordinates within the origin location (LLM 0.60; curated 0.70)
+ENA_53:specimen_voucher,specimen voucher,skos:broadMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Voucher is an identifier of the specimen; weak match (LLM 0.55; curated 0.50)
+ENA_53:Latitude_Start,Latitude Start,skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Start point of a collection track; BioSample has no start/end notion (LLM 0.45; curated 0.50)
+ENA_53:Longitude_Start,Longitude Start,skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Start point of a collection track; BioSample has no start/end notion (LLM 0.45; curated 0.50)
+ENA_53:Latitude_End,Latitude End,skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,End point of a collection track; BioSample has no start/end notion (added during curation; no LLM counterpart)
+ENA_53:Longitude_End,Longitude End,skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,End point of a collection track; BioSample has no start/end notion (added during curation; no LLM counterpart)
+ENA_53:relationship,relationship,skos:relatedMatch,bioschemas:isRelatedTo,isRelatedTo,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Relationship to another sample or organism; isRelatedTo is generic (LLM 0.65; curated 0.50)
+ENA_53:sample_symbiont_of,sample symbiont of,skos:broadMatch,bioschemas:isRelatedTo,isRelatedTo,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Specific kind of related sample (host of the symbiont) (added during curation; no LLM counterpart)
+ENA_53:sample_collection_method,sample collection method,skos:exactMatch,bioschemas:collectionMethod,collectionMethod,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.98,Same meaning: method of sample acquisition (LLM 0.95; curated 0.98)
+ENA_53:sample_same_as,sample same as,skos:exactMatch,schema:sameAs,sameAs,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.90,Links to records describing the same sample
+ENA_53:sample_derived_from,sample derived from,skos:broadMatch,bioschemas:isRelatedTo,isRelatedTo,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Derivation is a specific kind of relation to another sample (LLM 0.62; curated 0.70)
+ENA_53:sample_coordinator,sample coordinator,skos:relatedMatch,bioschemas:submitter,submitter,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Coordinator role overlaps with the person registering the sample (LLM 0.70; curated 0.50)
+ENA_53:tolid,tolid,skos:broadMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.55,Tree of Life identifier is an additional identifier (LLM 0.70; curated 0.55)
+ENA_53:elevation,elevation,skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Elevation is a GeoCoordinates attribute of the origin location (LLM 0.40; curated 0.50)
+ENA_53:original_collection_date,original collection date,skos:closeMatch,bioschemas:dateCollected,dateCollected,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.70,Collection date of the original specimen (LLM 0.55; curated 0.70)
+ENA_53:original_geographic_location,original geographic location,skos:closeMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.80,Original location of collection (LLM 0.55; curated 0.80)
+ENA_53:original_geographic_location_latitude,original geographic location (latitude),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.60,Latitude of the original collection location (LLM 0.42; curated 0.60)
+ENA_53:original_geographic_location_longitude,original geographic location (longitude),skos:broadMatch,bioschemas:locationOfOrigin,locationOfOrigin,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.60,Longitude of the original collection location (LLM 0.42; curated 0.60)
+ENA_53:specimen_id,specimen ID,skos:broadMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Specimen identifier is an additional identifier; weak match (LLM 0.75; curated 0.50)
+ENA_53:GAL_sample_id,GAL sample ID,skos:closeMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.75,Sample identifier assigned by the GAL (LLM 0.60; curated 0.75)
+ENA_53:bio_material,bio material,skos:broadMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Biological material identifier is an additional identifier; weak match (added during curation; no LLM counterpart)
+ENA_53:culture_or_strain_id,culture or strain ID,skos:broadMatch,bioschemas:alternateIdentifier,alternateIdentifier,semapv:ManualMappingCuration,orcid:0000-0002-3597-8557,0.50,Culture or strain identifier is an additional identifier; weak match (LLM 0.65; curated 0.50)

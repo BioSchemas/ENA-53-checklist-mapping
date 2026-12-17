@@ -1,0 +1,589 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "bioschemas": "https://bioschemas.org/",
+    "pending": "https://pending.schema.org/"
+  },
+  "type": "BioSample",
+  "version": "0.2-DRAFT",
+  "versionDate": "2026-04-10",
+  "canonicalURL": "https://bioschemas.org/BioSample",
+  "schemaOrgHierarchy": [
+    "schema:Thing",
+    "bioschemas:Sample",
+    "bioschemas:BioSample"
+  ],
+  "description": "A biological material entity that is representative of a whole. Typically samples are intended to be representative of the whole or aspects thereof. Examples of samples include biomedical samples (blood, urine) and plant specimens held at herbaria.",
+  "propertyGroups": [
+    {
+      "groupName": "Properties from BioSample",
+      "groupSource": "https://bioschemas.org/BioSample",
+      "status": "pending schema.org integration",
+      "origin": "bioschemas",
+      "properties": [
+        {
+          "name": "scientificName",
+          "url": null,
+          "description": "The full scientific name (order, family, subfamily, genus, specificEpithet).",
+          "expectedTypes": [
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "TaxonName", "url": "https://bioschemas.org/types/TaxonName/1.0-RELEASE" }
+          ]
+        },
+        {
+          "name": "anatomicalSystem",
+          "url": null,
+          "description": "Indicate the anatomical system from which the sample was collected, e.g. circulatory, digestive, endocrine, immune and other systems.",
+          "expectedTypes": [
+            { "type": "AnatomicalSystem", "url": "https://schema.org/AnatomicalSystem" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "anatomicalStructure",
+          "url": null,
+          "description": "Indicate the organ or tissues the sample was collected from.",
+          "expectedTypes": [
+            { "type": "AnatomicalStructure", "url": "https://schema.org/AnatomicalStructure" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "sex",
+          "url": null,
+          "description": "The biological sex of the individual from which the sample was obtained.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "developmentalStage",
+          "url": null,
+          "description": "A temporal subdivision of a developmental process, indicating the age or stage of the object when the sample was created.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "QuantitativeValue", "url": "https://schema.org/QuantitativeValue" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" }
+          ]
+        },
+        {
+          "name": "associatedPhenotype",
+          "url": null,
+          "description": "The relevant defining characteristic(s) expressed by the biological source of a typical sample, usually physical.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "QuantitativeValue", "url": "https://schema.org/QuantitativeValue" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "Phenotype", "url": "https://bioschemas.org/types/Phenotype/0.3-DRAFT-2020_06_07" }
+          ]
+        },
+        {
+          "name": "cellType",
+          "url": null,
+          "description": "The cell line, lineage or biological/taxonomic classification of a cell.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" },
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" }
+          ]
+        }
+      ]
+    },
+    {
+      "groupName": "Properties from BioChemEntity",
+      "groupSource": "https://pending.schema.org/BioChemEntity",
+      "status": "pending schema.org",
+      "origin": "schema.org-pending",
+      "properties": [
+        {
+          "name": "associatedDisease",
+          "url": "https://pending.schema.org/associatedDisease",
+          "description": "Disease associated to this BioChemEntity. Such a disease can be a MedicalCondition or a URL. If you want to add an evidence supporting the association, please use PropertyValue.",
+          "expectedTypes": [
+            { "type": "MedicalCondition", "url": "https://schema.org/MedicalCondition" },
+            { "type": "PropertyValue", "url": "https://schema.org/PropertyValue" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "biologicalRole",
+          "url": "https://pending.schema.org/biologicalRole",
+          "description": "A role played by the molecular entity within a biological context.",
+          "expectedTypes": [
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" }
+          ]
+        },
+        {
+          "name": "isInvolvedInBiologicalProcess",
+          "url": "https://pending.schema.org/isInvolvedInBiologicalProcess",
+          "description": "Biological process this BioChemEntity is involved in; please use PropertyValue if you want to include any evidence.",
+          "expectedTypes": [
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "PropertyValue", "url": "https://schema.org/PropertyValue" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "isLocatedInSubcellularLocation",
+          "url": "https://pending.schema.org/isLocatedInSubcellularLocation",
+          "description": "Subcellular location where this BioChemEntity is located; please use PropertyValue if you want to include any evidence.",
+          "expectedTypes": [
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "PropertyValue", "url": "https://schema.org/PropertyValue" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "taxonomicRange",
+          "url": "https://pending.schema.org/taxonomicRange",
+          "description": "The taxonomic grouping of the organism that expresses, encodes, or in some way related to the BioChemEntity.",
+          "expectedTypes": [
+            { "type": "DefinedTerm", "url": "https://schema.org/DefinedTerm" },
+            { "type": "Taxon", "url": "https://schema.org/Taxon" },
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        }
+      ]
+    },
+    {
+      "groupName": "Properties from Sample",
+      "groupSource": "https://bioschemas.org/types/Sample/0.3-DRAFT.html",
+      "status": "pending schema.org integration",
+      "origin": "bioschemas",
+      "properties": [
+        {
+          "name": "additionalProperty",
+          "url": "https://schema.org/additionalProperty",
+          "description": "A property-value pair representing additional characteristics of the entity, e.g. a product feature or another characteristic for which there is no matching property in schema.org.",
+          "expectedTypes": [
+            { "type": "PropertyValue", "url": "https://schema.org/PropertyValue" }
+          ]
+        },
+        {
+          "name": "alternateIdentifier",
+          "url": null,
+          "description": "An additional identifier for the same instance of the resource.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "keywords",
+          "url": "https://schema.org/keywords",
+          "description": "Terms that capture the main subjects e.g. cancer, plant biology.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "dateCollected",
+          "url": null,
+          "description": "The date on which the sample was collected.",
+          "expectedTypes": [
+            { "type": "Date", "url": "https://schema.org/Date" },
+            { "type": "DateTime", "url": "https://schema.org/DateTime" }
+          ]
+        },
+        {
+          "name": "datePublished",
+          "url": "https://schema.org/datePublished",
+          "description": "The date when the record of the sample will be made publicly available.",
+          "expectedTypes": [
+            { "type": "Date", "url": "https://schema.org/Date" },
+            { "type": "DateTime", "url": "https://schema.org/DateTime" }
+          ]
+        },
+        {
+          "name": "dateModified",
+          "url": "https://schema.org/dateModified",
+          "description": "The date the sample record was last updated.",
+          "expectedTypes": [
+            { "type": "Date", "url": "https://schema.org/Date" },
+            { "type": "DateTime", "url": "https://schema.org/DateTime" }
+          ]
+        },
+        {
+          "name": "dateCreated",
+          "url": "https://schema.org/dateCreated",
+          "description": "The date the sample was created or added to a DataFeed.",
+          "expectedTypes": [
+            { "type": "Date", "url": "https://schema.org/Date" },
+            { "type": "DateTime", "url": "https://schema.org/DateTime" }
+          ]
+        },
+        {
+          "name": "processingDate",
+          "url": null,
+          "description": "The date the sample was processed or used in a method.",
+          "expectedTypes": [
+            { "type": "Date", "url": "https://schema.org/Date" },
+            { "type": "DateTime", "url": "https://schema.org/DateTime" }
+          ]
+        },
+        {
+          "name": "submitter",
+          "url": null,
+          "description": "The person or organization that registers the sample.",
+          "expectedTypes": [
+            { "type": "Person", "url": "https://schema.org/Person" },
+            { "type": "Organization", "url": "https://schema.org/Organization" }
+          ]
+        },
+        {
+          "name": "maintainer",
+          "url": "https://schema.org/maintainer",
+          "description": "The Person or Organization who is responsible for the Sample.",
+          "expectedTypes": [
+            { "type": "Person", "url": "https://schema.org/Person" },
+            { "type": "Organization", "url": "https://schema.org/Organization" }
+          ]
+        },
+        {
+          "name": "collector",
+          "url": null,
+          "description": "The Person or Organization who collected the Sample.",
+          "expectedTypes": [
+            { "type": "Person", "url": "https://schema.org/Person" },
+            { "type": "Organization", "url": "https://schema.org/Organization" }
+          ]
+        },
+        {
+          "name": "contributor",
+          "url": "https://schema.org/contributor",
+          "description": "A person or organization that contributes to the work.",
+          "expectedTypes": [
+            { "type": "Person", "url": "https://schema.org/Person" },
+            { "type": "Organization", "url": "https://schema.org/Organization" }
+          ]
+        },
+        {
+          "name": "contactPoint",
+          "url": "https://schema.org/contactPoint",
+          "description": "Person or organization that can be contacted for more information or support.",
+          "expectedTypes": [
+            { "type": "Person", "url": "https://schema.org/Person" },
+            { "type": "Organization", "url": "https://schema.org/Organization" }
+          ]
+        },
+        {
+          "name": "collectionMethod",
+          "url": null,
+          "description": "Provide information about the conditions and methods of acquisition of samples.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "instrument",
+          "url": "https://schema.org/instrument",
+          "description": "Description of instruments and devices used in collecting, processing, and analyzing samples.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "locationOfOrigin",
+          "url": null,
+          "description": "The location from which the sample was originally collected.",
+          "expectedTypes": [
+            { "type": "Place", "url": "https://schema.org/Place" },
+            { "type": "GeoCoordinates", "url": "https://schema.org/GeoCoordinates" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "environmentalSystem",
+          "url": null,
+          "description": "A category or description of the habitat that describes elements of an ecosystem where the sample was collected. Where possible use controlled vocabularies such as ENVO.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "locationCreated",
+          "url": "https://schema.org/locationCreated",
+          "description": "The place where a sample underwent processing or creation, distinct from its original location.",
+          "expectedTypes": [
+            { "type": "Place", "url": "https://schema.org/Place" },
+            { "type": "GeoCoordinates", "url": "https://schema.org/GeoCoordinates" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "itemLocation",
+          "url": "https://schema.org/itemLocation",
+          "description": "Current location of the item.",
+          "expectedTypes": [
+            { "type": "Place", "url": "https://schema.org/Place" },
+            { "type": "GeoCoordinates", "url": "https://schema.org/GeoCoordinates" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "sampleQuantity",
+          "url": null,
+          "description": "A numeric value for a measurement of the size of a sample.",
+          "expectedTypes": [
+            { "type": "QuantitativeValue", "url": "https://schema.org/QuantitativeValue" }
+          ]
+        },
+        {
+          "name": "sampleState",
+          "url": null,
+          "description": "Specify the composition and state of the sample, indicating which form it exists in, e.g., gas, liquid, solid.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "sampleType",
+          "url": "https://schema.org/sampleType",
+          "description": "Indicate the type of sample.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "sampleStorageTemperature",
+          "url": null,
+          "description": "The temperature at which the sample is stored.",
+          "expectedTypes": [
+            { "type": "QuantitativeValue", "url": "https://schema.org/QuantitativeValue" }
+          ]
+        },
+        {
+          "name": "sampleProcess",
+          "url": null,
+          "description": "The processing technique that was applied to the sample, methods used to prepare the samples.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "experimentalPurpose",
+          "url": null,
+          "description": "Describe the planned or executed experimental procedures involving the samples.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "funding",
+          "url": "https://schema.org/funding",
+          "description": "Provide funding information.",
+          "expectedTypes": [
+            { "type": "Grant", "url": "https://schema.org/Grant" }
+          ]
+        },
+        {
+          "name": "project",
+          "url": null,
+          "description": "Information on the project.",
+          "expectedTypes": [
+            { "type": "ResearchProject", "url": "https://schema.org/ResearchProject" }
+          ]
+        },
+        {
+          "name": "accessConditions",
+          "url": null,
+          "description": "Sample access statement outlining conditions/requirements that need to be fulfilled before access to the sample is granted.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "ethics",
+          "url": null,
+          "description": "Indicate which ethics policies are associated with the sample.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "studyTitle",
+          "url": null,
+          "description": "Title of the study to which the samples belong.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "studyID",
+          "url": null,
+          "description": "Indicate the study ID.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "sampleAvailability",
+          "url": null,
+          "description": "Indicate whether this resource is available for reuse.",
+          "expectedTypes": [
+            { "type": "Boolean", "url": "https://schema.org/Boolean" }
+          ]
+        },
+        {
+          "name": "isRelatedTo",
+          "url": "https://schema.org/isRelatedTo",
+          "description": "Describe related items including other resources related to the samples.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "ImageObject", "url": "https://schema.org/ImageObject" },
+            { "type": "URL", "url": "https://schema.org/URL" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "hasPart",
+          "url": "https://schema.org/hasPart",
+          "description": "Describe related items including other resources related to the samples.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "ImageObject", "url": "https://schema.org/ImageObject" },
+            { "type": "URL", "url": "https://schema.org/URL" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "isPartOf",
+          "url": "https://schema.org/isPartOf",
+          "description": "Describe related items including other resources related to the samples.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "ImageObject", "url": "https://schema.org/ImageObject" },
+            { "type": "URL", "url": "https://schema.org/URL" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "citation",
+          "url": "https://schema.org/citation",
+          "description": "List publications where the sample is mentioned or described.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "isControl",
+          "url": null,
+          "description": "Indicates whether the sample is being used as a normal control, may be in combination with another sample.",
+          "expectedTypes": [
+            { "type": "Boolean", "url": "https://schema.org/Boolean" }
+          ]
+        }
+      ]
+    },
+    {
+      "groupName": "Properties from Thing",
+      "groupSource": "https://schema.org/Thing",
+      "status": "stable",
+      "origin": "schema.org",
+      "properties": [
+        {
+          "name": "additionalType",
+          "url": "https://schema.org/additionalType",
+          "description": "An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax.",
+          "expectedTypes": [
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "description",
+          "url": "https://schema.org/description",
+          "description": "A description of the item.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "disambiguatingDescription",
+          "url": "https://schema.org/disambiguatingDescription",
+          "description": "A subproperty of description. A short description of the item used to disambiguate from other, similar items.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "identifier",
+          "url": "https://schema.org/identifier",
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.",
+          "expectedTypes": [
+            { "type": "PropertyValue", "url": "https://schema.org/PropertyValue" },
+            { "type": "Text", "url": "https://schema.org/Text" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "image",
+          "url": "https://schema.org/image",
+          "description": "An image of the item. This can be a URL or a fully described ImageObject.",
+          "expectedTypes": [
+            { "type": "ImageObject", "url": "https://schema.org/ImageObject" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "mainEntityOfPage",
+          "url": "https://schema.org/mainEntityOfPage",
+          "description": "Indicates a page (or other CreativeWork) for which this thing is the main entity being described.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "name",
+          "url": "https://schema.org/name",
+          "description": "The name of the item.",
+          "expectedTypes": [
+            { "type": "Text", "url": "https://schema.org/Text" }
+          ]
+        },
+        {
+          "name": "potentialAction",
+          "url": "https://schema.org/potentialAction",
+          "description": "Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role.",
+          "expectedTypes": [
+            { "type": "Action", "url": "https://schema.org/Action" }
+          ]
+        },
+        {
+          "name": "sameAs",
+          "url": "https://schema.org/sameAs",
+          "description": "URL of a reference Web page that unambiguously indicates the item's identity.",
+          "expectedTypes": [
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        },
+        {
+          "name": "subjectOf",
+          "url": "https://pending.schema.org/subjectOf",
+          "description": "A CreativeWork or Event about this Thing. Inverse property: about.",
+          "expectedTypes": [
+            { "type": "CreativeWork", "url": "https://schema.org/CreativeWork" },
+            { "type": "Event", "url": "https://schema.org/Event" }
+          ]
+        },
+        {
+          "name": "url",
+          "url": "https://schema.org/url",
+          "description": "URL of the item.",
+          "expectedTypes": [
+            { "type": "URL", "url": "https://schema.org/URL" }
+          ]
+        }
+      ]
+    }
+  ]
+}
