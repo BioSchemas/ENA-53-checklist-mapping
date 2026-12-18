@@ -1,0 +1,63 @@
+# fold-geography.rq — rule-based geographic folding, no mapping required.
+#
+# Pulls the ENA geographic fields out of their schema:PropertyValue wrappers
+# and mints a schema:Place with nested schema:GeoCoordinates. The
+# FILTER-guarded BNode() OPTIONALs create the Place only when at least one
+# spatial descriptor exists, and the coordinates only when both latitude and
+# longitude exist; the country stays a separate locationOfOrigin value.
+# Field selection is by name pattern (regex), excluding the "start", "end"
+# and "original" variants by rule.
+#
+# Verified against sample_data/biosamples-SAMEA116114076.ttl: 8 triples,
+# identical to the geographic folding in the bundled translated TTL
+# (../sample_data/biosamples-SAMEA116114076-translated.ttl).
+#
+# Caveat: coordinate values keep their source string datatype here; typing
+# them xsd:decimal requires CAST (unavailable in rdflib) or a post-step.
+#
+# Usage: run against a graph containing the BioSamples record.
+
+PREFIX sc: <http://schema.org/>
+PREFIX bioschemas: <https://bioschemas.org/>
+
+CONSTRUCT {
+  ?sample bioschemas:locationOfOrigin ?place .
+  ?place  a sc:Place ;
+          sc:geo ?geo ;
+          sc:name ?locality .
+  ?geo    a sc:GeoCoordinates ;
+          sc:latitude ?lat ;
+          sc:longitude ?long .
+  ?sample bioschemas:locationOfOrigin ?country .
+}
+WHERE {
+  ?sample a sc:Sample .
+  OPTIONAL {
+    ?sample sc:additionalProperty ?latPV .
+    ?latPV sc:name ?f1 ; sc:value ?lat .
+    FILTER(regex(?f1, "latitude", "i") && !regex(?f1, "start|end|original", "i"))
+  }
+  OPTIONAL {
+    ?sample sc:additionalProperty ?longPV .
+    ?longPV sc:name ?f2 ; sc:value ?long .
+    FILTER(regex(?f2, "longitude", "i") && !regex(?f2, "start|end|original", "i"))
+  }
+  OPTIONAL {
+    ?sample sc:additionalProperty ?locPV .
+    ?locPV sc:name ?f3 ; sc:value ?locality .
+    FILTER(regex(?f3, "locality", "i") && !regex(?f3, "original", "i"))
+  }
+  OPTIONAL {
+    ?sample sc:additionalProperty ?ctryPV .
+    ?ctryPV sc:name ?f4 ; sc:value ?country .
+    FILTER(regex(?f4, "country", "i") && !regex(?f4, "original", "i"))
+  }
+  OPTIONAL {
+    BIND(BNode() AS ?place)
+    FILTER(bound(?lat) || bound(?long) || bound(?locality))
+  }
+  OPTIONAL {
+    BIND(BNode() AS ?geo)
+    FILTER(bound(?lat) && bound(?long))
+  }
+}

@@ -1,0 +1,34 @@
+# rewrite-mapping-as-rdf.rq — join the record against the mapping loaded as RDF.
+#
+# The most "semantic web" variant: the SSSOM mapping is consumed as Linked
+# Data (owl:Axiom reification with sssom:subject_label / owl:annotatedTarget)
+# instead of a CSV or an inline VALUES table. Merge the record graph with the
+# mapping graph before querying, e.g. with rdflib:
+#
+#   g = Graph(); g.parse(record.ttl, format="turtle"); g.parse(mapping.ttl, format="turtle")
+#
+# The mapping TTL available in this repository is the LLM first pass
+# (ena-bioschemas-crosswalk/ena53_to_biosample_sssom.ttl, claude-sonnet-4-6,
+# with pre-curation targets such as studyTitle, contactPoint and isPartOf);
+# a curated TTL has not been generated yet. Subject labels are matched
+# exactly, so they must be spelled as in the record. Geographic fields are
+# excluded here so that fold-geography.rq owns them.
+#
+# Verified: merging the sample record with the LLM TTL and running this query
+# matches 15 fields (15 triples) on SAMEA116114076.
+
+PREFIX sc: <http://schema.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sssom: <https://w3id.org/sssom/>
+
+CONSTRUCT { ?sample ?property ?value }
+WHERE {
+  ?sample a sc:Sample ;
+          sc:additionalProperty ?pv .
+  ?pv sc:name ?field ;
+      sc:value ?value .
+  ?axiom a owl:Axiom ;
+         sssom:subject_label ?field ;
+         owl:annotatedTarget ?property .
+  FILTER(!regex(?field, "latitude|longitude|locality|country", "i"))
+}

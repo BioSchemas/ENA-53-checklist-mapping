@@ -1,0 +1,95 @@
+# prune-translated-wrappers.rq — drop the PropertyValue wrappers consumed by
+# the rewrite queries; keep everything else.
+#
+# Emits every triple of the source graph EXCEPT the wrapper triples of the
+# fields listed below (all 33 mapped ENA fields, in both the checklist
+# and the record spelling — 60 literals). Compose the transformation as:
+#
+#   result = prune-translated-wrappers.rq (source)
+#          + fold-geography.rq (source)
+#          + rewrite-mapping-inline.rq (source)
+#
+# CAVEAT: the correlation `?o = ?pv` inside the FILTER is essential — without
+# it, every sc:additionalProperty reference of the sample is pruned,
+# including the preserved ones (verified: 84 kept triples with the
+# correlation, 67 without, on the sample record).
+#
+# Verified against sample_data/biosamples-SAMEA116114076.ttl: keeps 84 of
+# 164 source triples; the composed pipeline reproduces the bundled
+# translated TTL exactly (108 triples, graph-isomorphic).
+
+PREFIX sc: <http://schema.org/>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  ?s ?p ?o .
+  FILTER NOT EXISTS {
+    ?sample a sc:Sample ;
+            sc:additionalProperty ?pv .
+    ?pv sc:name ?n ;
+        sc:value ?v .
+    VALUES ?n {
+      "organism part"
+      "organism_part"
+      "lifestage"
+      "project name"
+      "project_name"
+      "collected by"
+      "collected_by"
+      "collection date"
+      "collection_date"
+      "geographic location (region and locality)"
+      "geographic_location_region_and_locality"
+      "habitat"
+      "sex"
+      "geographic location (country and/or sea)"
+      "geographic_location_country_and_or_sea"
+      "collecting institution"
+      "collecting_institution"
+      "geographic location (latitude)"
+      "geographic_location_latitude"
+      "geographic location (longitude)"
+      "geographic_location_longitude"
+      "specimen voucher"
+      "specimen_voucher"
+      "Latitude Start"
+      "Latitude_Start"
+      "Longitude Start"
+      "Longitude_Start"
+      "Latitude End"
+      "Latitude_End"
+      "Longitude End"
+      "Longitude_End"
+      "relationship"
+      "sample symbiont of"
+      "sample_symbiont_of"
+      "sample collection method"
+      "sample_collection_method"
+      "sample same as"
+      "sample_same_as"
+      "sample derived from"
+      "sample_derived_from"
+      "sample coordinator"
+      "sample_coordinator"
+      "tolid"
+      "elevation"
+      "original collection date"
+      "original_collection_date"
+      "original geographic location"
+      "original_geographic_location"
+      "original geographic location (latitude)"
+      "original_geographic_location_latitude"
+      "original geographic location (longitude)"
+      "original_geographic_location_longitude"
+      "specimen ID"
+      "specimen_id"
+      "GAL sample ID"
+      "GAL_sample_id"
+      "bio material"
+      "bio_material"
+      "culture or strain ID"
+      "culture_or_strain_id"
+    }
+    FILTER(?s = ?pv || (?s = ?sample && ?p = sc:additionalProperty && ?o = ?pv))
+  }
+}

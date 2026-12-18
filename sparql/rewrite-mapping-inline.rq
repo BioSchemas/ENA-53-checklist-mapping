@@ -1,0 +1,78 @@
+# rewrite-mapping-inline.rq — self-contained mapping rewrite (no CSV at query time).
+#
+# The curated ENA-53 -> BioSample correspondences are embedded in the VALUES
+# table below: 29 fields (the 33 curated rows minus the 4
+# geographic ones folded by fold-geography.rq), each in both the checklist
+# spelling (subject_label) and the record spelling (subject_id local part) —
+# 52 pairs in total, so no name normalisation is needed at query time.
+#
+# Generated from ena_53_to_biosample_sssom-CURATED.csv (mapping_date
+# 2026-12-17); regenerate when the mapping changes.
+#
+# Verified against sample_data/biosamples-SAMEA116114076.ttl: 16 triples,
+# set-identical to the mapping triples in the bundled translated TTL
+# (../sample_data/biosamples-SAMEA116114076-translated.ttl).
+
+PREFIX sc: <http://schema.org/>
+
+CONSTRUCT { ?sample ?property ?value }
+WHERE {
+  ?sample a sc:Sample ;
+          sc:additionalProperty ?pv .
+  ?pv sc:name ?field ;
+      sc:value ?value .
+  VALUES (?field ?property) {
+    ("organism part" <https://bioschemas.org/anatomicalStructure>)
+    ("organism_part" <https://bioschemas.org/anatomicalStructure>)
+    ("lifestage" <https://bioschemas.org/developmentalStage>)
+    ("project name" <https://bioschemas.org/project>)
+    ("project_name" <https://bioschemas.org/project>)
+    ("collected by" <https://bioschemas.org/collector>)
+    ("collected_by" <https://bioschemas.org/collector>)
+    ("collection date" <https://bioschemas.org/dateCollected>)
+    ("collection_date" <https://bioschemas.org/dateCollected>)
+    ("habitat" <https://bioschemas.org/environmentalSystem>)
+    ("sex" <https://bioschemas.org/sex>)
+    ("collecting institution" <https://bioschemas.org/collector>)
+    ("collecting_institution" <https://bioschemas.org/collector>)
+    ("specimen voucher" <https://bioschemas.org/alternateIdentifier>)
+    ("specimen_voucher" <https://bioschemas.org/alternateIdentifier>)
+    ("Latitude Start" <https://bioschemas.org/locationOfOrigin>)
+    ("Latitude_Start" <https://bioschemas.org/locationOfOrigin>)
+    ("Longitude Start" <https://bioschemas.org/locationOfOrigin>)
+    ("Longitude_Start" <https://bioschemas.org/locationOfOrigin>)
+    ("Latitude End" <https://bioschemas.org/locationOfOrigin>)
+    ("Latitude_End" <https://bioschemas.org/locationOfOrigin>)
+    ("Longitude End" <https://bioschemas.org/locationOfOrigin>)
+    ("Longitude_End" <https://bioschemas.org/locationOfOrigin>)
+    ("relationship" <https://bioschemas.org/isRelatedTo>)
+    ("sample symbiont of" <https://bioschemas.org/isRelatedTo>)
+    ("sample_symbiont_of" <https://bioschemas.org/isRelatedTo>)
+    ("sample collection method" <https://bioschemas.org/collectionMethod>)
+    ("sample_collection_method" <https://bioschemas.org/collectionMethod>)
+    ("sample same as" <https://schema.org/sameAs>)
+    ("sample_same_as" <https://schema.org/sameAs>)
+    ("sample derived from" <https://bioschemas.org/isRelatedTo>)
+    ("sample_derived_from" <https://bioschemas.org/isRelatedTo>)
+    ("sample coordinator" <https://bioschemas.org/submitter>)
+    ("sample_coordinator" <https://bioschemas.org/submitter>)
+    ("tolid" <https://bioschemas.org/alternateIdentifier>)
+    ("elevation" <https://bioschemas.org/locationOfOrigin>)
+    ("original collection date" <https://bioschemas.org/dateCollected>)
+    ("original_collection_date" <https://bioschemas.org/dateCollected>)
+    ("original geographic location" <https://bioschemas.org/locationOfOrigin>)
+    ("original_geographic_location" <https://bioschemas.org/locationOfOrigin>)
+    ("original geographic location (latitude)" <https://bioschemas.org/locationOfOrigin>)
+    ("original_geographic_location_latitude" <https://bioschemas.org/locationOfOrigin>)
+    ("original geographic location (longitude)" <https://bioschemas.org/locationOfOrigin>)
+    ("original_geographic_location_longitude" <https://bioschemas.org/locationOfOrigin>)
+    ("specimen ID" <https://bioschemas.org/alternateIdentifier>)
+    ("specimen_id" <https://bioschemas.org/alternateIdentifier>)
+    ("GAL sample ID" <https://bioschemas.org/alternateIdentifier>)
+    ("GAL_sample_id" <https://bioschemas.org/alternateIdentifier>)
+    ("bio material" <https://bioschemas.org/alternateIdentifier>)
+    ("bio_material" <https://bioschemas.org/alternateIdentifier>)
+    ("culture or strain ID" <https://bioschemas.org/alternateIdentifier>)
+    ("culture_or_strain_id" <https://bioschemas.org/alternateIdentifier>)
+  }
+}

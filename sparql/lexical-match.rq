@@ -1,0 +1,93 @@
+# lexical-match.rq — mapping-free lexical matching against the BioSample vocabulary.
+#
+# Normalises ENA field names and BioSample property names (lower-case, keep
+# a-z0-9 only) and matches them by equality or containment. The VALUES scope
+# lists the 60 properties of the BioSample 0.2-DRAFT profile (generated
+# from ena-bioschemas-crosswalk/biosample_0.2-DRAFT_properties.json).
+#
+# Modes:
+#   containment (default): FILTER(?nf = ?pn || contains(?nf, ?pn))
+#   exact:                 FILTER(?nf = ?pn)      <- drop the contains() term
+#
+# Verified against sample_data/biosamples-SAMEA116114076.ttl:
+#   exact mode        2 matches: sex, and scientific_name -> scientificName
+#                     (the latter is a mapping the curated SSSOM file misses)
+#   containment mode 12 matches: adds project name -> project and sample
+#                     collection method -> collectionMethod (both correct),
+#                     plus 8 false positives from generic suffixes (name,
+#                     url, id, affiliation). Review the output before use.
+
+PREFIX sc: <http://schema.org/>
+
+CONSTRUCT { ?sample ?property ?value }
+WHERE {
+  ?sample a sc:Sample ;
+          sc:additionalProperty ?pv .
+  ?pv sc:name ?field ;
+      sc:value ?value .
+  VALUES ?property {
+    <https://bioschemas.org/scientificName>
+    <https://bioschemas.org/anatomicalSystem>
+    <https://bioschemas.org/anatomicalStructure>
+    <https://bioschemas.org/sex>
+    <https://bioschemas.org/developmentalStage>
+    <https://bioschemas.org/associatedPhenotype>
+    <https://bioschemas.org/cellType>
+    <https://pending.schema.org/associatedDisease>
+    <https://pending.schema.org/biologicalRole>
+    <https://pending.schema.org/isInvolvedInBiologicalProcess>
+    <https://pending.schema.org/isLocatedInSubcellularLocation>
+    <https://pending.schema.org/taxonomicRange>
+    <https://schema.org/additionalProperty>
+    <https://bioschemas.org/alternateIdentifier>
+    <https://schema.org/keywords>
+    <https://bioschemas.org/dateCollected>
+    <https://schema.org/datePublished>
+    <https://schema.org/dateModified>
+    <https://schema.org/dateCreated>
+    <https://bioschemas.org/processingDate>
+    <https://bioschemas.org/submitter>
+    <https://schema.org/maintainer>
+    <https://bioschemas.org/collector>
+    <https://schema.org/contributor>
+    <https://schema.org/contactPoint>
+    <https://bioschemas.org/collectionMethod>
+    <https://schema.org/instrument>
+    <https://bioschemas.org/locationOfOrigin>
+    <https://bioschemas.org/environmentalSystem>
+    <https://schema.org/locationCreated>
+    <https://schema.org/itemLocation>
+    <https://bioschemas.org/sampleQuantity>
+    <https://bioschemas.org/sampleState>
+    <https://schema.org/sampleType>
+    <https://bioschemas.org/sampleStorageTemperature>
+    <https://bioschemas.org/sampleProcess>
+    <https://bioschemas.org/experimentalPurpose>
+    <https://schema.org/funding>
+    <https://bioschemas.org/project>
+    <https://bioschemas.org/accessConditions>
+    <https://bioschemas.org/ethics>
+    <https://bioschemas.org/studyTitle>
+    <https://bioschemas.org/studyID>
+    <https://bioschemas.org/sampleAvailability>
+    <https://schema.org/isRelatedTo>
+    <https://schema.org/hasPart>
+    <https://schema.org/isPartOf>
+    <https://schema.org/citation>
+    <https://bioschemas.org/isControl>
+    <https://schema.org/additionalType>
+    <https://schema.org/description>
+    <https://schema.org/disambiguatingDescription>
+    <https://schema.org/identifier>
+    <https://schema.org/image>
+    <https://schema.org/mainEntityOfPage>
+    <https://schema.org/name>
+    <https://schema.org/potentialAction>
+    <https://schema.org/sameAs>
+    <https://pending.schema.org/subjectOf>
+    <https://schema.org/url>
+  }
+  BIND(replace(lcase(?field), "[^a-z0-9]", "") AS ?nf)
+  BIND(replace(replace(lcase(str(?property)), ".*/", ""), "[^a-z0-9]", "") AS ?pn)
+  FILTER(?nf = ?pn || contains(?nf, ?pn))
+}
